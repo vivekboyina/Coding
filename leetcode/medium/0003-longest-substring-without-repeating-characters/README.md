@@ -46,22 +46,21 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 7.9 MB  
-**Submitted:** 2026-12-02T04:45:32.287Z  
+**Runtime:** 43 ms (beats 65.87%)  
+**Memory:** 19.2 MB (beats 55.53%)  
+**Submitted:** 2026-12-02T04:48:30.522Z  
 
 ```cpp
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
         unordered_map<char,int>mp;
-        int ans = 1;
+        int ans = 0;
         int n = s.length();
         int l = 0;
         for(int i = 0; i < n; i++)
         {
-            if(mp.find(s[i]) != mp.end()) l = mp[s[i]] + 1;
-            cout << i << " " << l << endl;
+            if(mp.find(s[i]) != mp.end()) l = max(l,mp[s[i]] + 1);
             ans = max(ans,(i - l + 1));
             mp[s[i]] = i;
         }
