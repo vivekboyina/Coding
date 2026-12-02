@@ -1,0 +1,12 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	// your code goes here
+	int a,b,c;
+	cin >> a >> b >> c;
+	int n = a + b + c;
+	if(a >= 35 && b >= 35 && c >= 35 && n >= 120) cout << "PASS";
+	else cout << "FAIL";
+
+}
