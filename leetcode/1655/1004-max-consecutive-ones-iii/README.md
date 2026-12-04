@@ -40,35 +40,22 @@ Bolded numbers were flipped from 0 to 1. The longest subarray is underlined.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 7 ms (beats 5.67%)  
-**Memory:** 84.3 MB (beats 6.84%)  
-**Submitted:** 2026-12-04T00:58:54.895Z  
+**Runtime:** 2 ms (beats 43.68%)  
+**Memory:** 79.2 MB (beats 81.98%)  
+**Submitted:** 2026-12-04T01:00:52.399Z  
 
 ```cpp
 class Solution {
 public:
     int longestOnes(vector<int>& nums, int k) {
-        int ans = 0;
-        int l = 0;
-        vector<int>zer;
-        int n = nums.size();
-        int cnt = 0;
-        for(int i = 0; i < n; i++)
-        {
-            if(nums[i] == 1) cnt++;
-            else cnt = 0;
-            ans = max(ans,cnt);
-        }
-        int r = 0;
-        for(int i = 0; i < n; i++)
-        {
-            if(nums[i] == 0) zer.push_back(i);
-            if(zer.size() - l > k)
-            {
-                l = zer.size() - k;
-                r = zer[zer.size() - k - 1] + 1;
+        int l = 0, ans = 0, zeros = 0;
+        for (int r = 0; r < nums.size(); r++) {
+            if (nums[r] == 0) zeros++;
+            while (zeros > k) {
+                if (nums[l] == 0) zeros--;
+                l++;
             }
-            if(zer.size() > l) ans = max(ans,i - r + 1);
+            ans = max(ans, r - l + 1);
         }
         return ans;
     }
