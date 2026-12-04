@@ -8,8 +8,8 @@ public:
         for(int i = 0; i < n; i++)
         {
             if(nums[i] == 0) zer.push_back(i);
-            if(zer.size() - l > k) l = zer.size() - k - 1;
-            if(zer.size() > l) ans = max(ans,i - (zer[l]) + 1);
+            if(zer.size() - l > k) l = zer.size() - k;
+            if(zer.size() > l) ans = max(ans,i - zer[l] + 1);
         }
         return ans;
     }
