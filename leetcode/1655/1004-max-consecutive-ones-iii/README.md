@@ -42,7 +42,7 @@ Bolded numbers were flipped from 0 to 1. The longest subarray is underlined.
 **Language:** C++  
 **Runtime:** 0 ms  
 **Memory:** 8.3 MB  
-**Submitted:** 2026-12-04T00:56:32.632Z  
+**Submitted:** 2026-12-04T00:58:42.239Z  
 
 ```cpp
 class Solution {
@@ -52,11 +52,23 @@ public:
         int l = 0;
         vector<int>zer;
         int n = nums.size();
+        int cnt = 0;
+        for(int i = 0; i < n; i++)
+        {
+            if(nums[i] == 1) cnt++;
+            else cnt = 0;
+            ans = max(ans,cnt);
+        }
+        int r = 0;
         for(int i = 0; i < n; i++)
         {
             if(nums[i] == 0) zer.push_back(i);
-            if(zer.size() - l > k) l = zer.size() - k;
-            if(zer.size() > l) ans = max(ans,i - zer[l] + 1);
+            if(zer.size() - l > k)
+            {
+                l = zer.size() - k;
+                r = zer[zer.size() - k - 1] + 1;
+            }
+            if(zer.size() > l) ans = max(ans,i - r + 1);
         }
         return ans;
     }
