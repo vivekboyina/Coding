@@ -56,9 +56,9 @@ Since the largest window of s only has one 'a', return empty string.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 29 ms (beats 13.75%)  
-**Memory:** 11.9 MB (beats 7.10%)  
-**Submitted:** 2026-12-07T10:06:39.642Z  
+**Runtime:** 33 ms (beats 13.26%)  
+**Memory:** 11.9 MB (beats 9.20%)  
+**Submitted:** 2026-12-07T10:07:06.973Z  
 
 ```cpp
 class Solution {
