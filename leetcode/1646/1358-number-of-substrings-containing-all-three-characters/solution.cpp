@@ -1,10 +1,3 @@
-/*
- * @lc app=leetcode id=10 lang=cpp
- *
- * [10] Regular Expression Matching
- */
-
-// @lc code=start
 class Solution {
 public:
     int numberOfSubstrings(string s) {
@@ -28,4 +21,3 @@ public:
         return ans;
     }
 };
-// @lc code=end
