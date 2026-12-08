@@ -48,18 +48,11 @@ Output: 1
 ## Solution
 
 **Language:** C++  
-**Runtime:** 40 ms (beats 16.21%)  
-**Memory:** 16.8 MB (beats 9.08%)  
-**Submitted:** 2026-12-08T08:58:44.690Z  
+**Runtime:** 51 ms (beats 6.03%)  
+**Memory:** 16.7 MB (beats 14.05%)  
+**Submitted:** 2026-12-08T08:59:00.780Z  
 
 ```cpp
-/*
- * @lc app=leetcode id=10 lang=cpp
- *
- * [10] Regular Expression Matching
- */
-
-// @lc code=start
 class Solution {
 public:
     int numberOfSubstrings(string s) {
@@ -83,8 +76,6 @@ public:
         return ans;
     }
 };
-// @lc code=end
-
 ```
 
 ---
