@@ -1,0 +1,25 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	// your code goes here
+	int g,r,t;
+	cin >> g >> r >> t;
+	bool ans = false;
+	while(t > 0)
+	{
+	    if(!ans) t-=g;
+	    else t-=r;
+	    ans = !ans;
+	}
+	if(t == 0)
+	{
+	    if(ans) cout << "RED";
+	    else cout << "GREEN";
+	}
+	else
+	{
+	    if(ans) cout << "GREEN";
+	    else cout << "RED";
+	}
+}
