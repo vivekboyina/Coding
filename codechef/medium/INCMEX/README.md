@@ -58,7 +58,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:29:11.170Z  
+**Submitted:** 2026-12-09T16:12:45.264Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -74,7 +74,21 @@ int main() {
 	    cin >> n;
 	    vector<int>arr(n);
 	    for(int i = 0; i < n; i++) cin >> arr[i];
-	    
+	    stack<int>st;
+	    int k;
+	    for(int i = n - 1; i >= 0; i--)
+	    {
+	        if(st.empty() || (!st.empty() && st.top() > arr[i])) st.push(arr[i]);
+	        else if(st.top() <= arr[i])
+	        {
+	            while(!st.empty() && arr[i] >= st.top()) st.pop();
+	            if(st.empty() || (!st.empty() && arr[i] < st.top())) st.push(arr[i]);
+	        }
+	        arr[i] = st.size() + 1;
+	    }
+	    int ans = 1;
+	    for(int i : arr) ans = ans*=i;
+	    cout << ans << endl;
 	}
 }
 
