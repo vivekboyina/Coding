@@ -10,6 +10,8 @@ The solution set  **must not**  contain duplicate subsets. Return the solution i
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -36,9 +38,9 @@ Output: [[],[0]]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 6 ms (beats 7.50%)  
-**Memory:** 17.5 MB (beats 5.17%)  
-**Submitted:** 2026-08-08T03:11:32.289Z  
+**Runtime:** 9 ms (beats 5.05%)  
+**Memory:** 17.6 MB (beats 5.18%)  
+**Submitted:** 2026-12-12T12:24:24.546Z  
 
 ```cpp
 class Solution {
