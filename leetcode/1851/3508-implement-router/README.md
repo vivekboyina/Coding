@@ -88,8 +88,8 @@ router.forwardPacket(); // There are no packets left, return `[]`.
 
 **Language:** C++  
 **Runtime:** 0 ms  
-**Memory:** 9.1 MB  
-**Submitted:** 2026-12-15T14:53:21.710Z  
+**Memory:** 9.2 MB  
+**Submitted:** 2026-12-15T14:53:49.638Z  
 
 ```cpp
 class Router {
@@ -129,7 +129,7 @@ public:
     
     int getCount(int dst, int stt, int nd) {
         int ans = 0;
-        for(int i = stt + 1; i < nd; i++) if(pt.find({dst,i}) != pt.end()) ans+=1;
+        for(int i = stt; i <= nd; i++) if(pt.find({dst,i}) != pt.end()) ans+=1;
         return ans;
     }
 };
