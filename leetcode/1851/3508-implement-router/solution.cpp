@@ -35,7 +35,7 @@ public:
     
     int getCount(int dst, int stt, int nd) {
         int ans = 0;
-        for(int i = stt + 1; i < nd; i++) if(pt.find({dst,i}) != pt.end()) ans+=1;
+        for(int i = stt; i <= nd; i++) if(pt.find({dst,i}) != pt.end()) ans+=1;
         return ans;
     }
 };
