@@ -1,42 +1,42 @@
 class Solution {
 public:
-    map<pair<int,int>,int>mp;
-    bool ans = false;
-    void rec(int i,int j,int in,vector<vector<char>>& brd,string s)
+    bool recur(vector<vector<char>>& board,vector<vector<bool>>& vis,string word,int id,int i,int j,int n,int m)
     {
-        if(in == s.length() - 1 && brd[i][j] == s[in])
+        if(i < 0 || j < 0 || i == n || j == m || id == word.length())
         {
-            ans = true;
-            return;
+            if(id == word.length()) return true;
+            return false;
         }
-        if(brd[i][j] == s[in])
+        if(vis[i][j]) return false;
+        if(board[i][j] == word[id])
         {
-            if(i - 1 >= 0 && mp.count({i - 1,j}) == 0 && brd[i - 1][j] == s[in + 1])
-            {
-                mp[{i - 1,j}]++;
-                rec(i - 1,j,in + 1,brd,s);
-            }
-            if(j - 1 >= 0 && mp.count({i,j - 1}) == 0 && brd[i][j - 1] == s[in + 1])
-            {
-                mp[{i,j - 1}]++;
-                rec(i,j - 1,in + 1,brd,s);
-            }
-            if(j + 1 < brd[0].size() && mp.count({i,j + 1}) == 0 && brd[i][j + 1] == s[in + 1])
-            {
-                mp[{i,j + 1}]++;
-                rec(i,j + 1,in + 1,brd,s);
-            }
-            if(i + 1 < brd.size() && mp.count({i + 1,j}) == 0 && brd[i + 1][j] == s[in + 1])
-            {
-                mp[{i + 1,j}]++;
-                rec(i + 1,j,in + 1,brd,s);
-            }
+            bool res = false;
+            vis[i][j] = true;
+            if(!res) res = recur(board,vis,word,id + 1,i + 1,j,n,m);
+            if(!res) res = recur(board,vis,word,id + 1,i - 1,j,n,m);
+            if(!res) res = recur(board,vis,word,id + 1,i,j - 1,n,m);
+            if(!res) res = recur(board,vis,word,id + 1,i,j + 1,n,m);
+            if(res) return true;
+            vis[i][j] = false;
         }
-        if(j + 1 < brd[0].size()) rec(i,j + 1,in,brd,s);
-        else if(i + 1 < brd.size()) rec(i + 1,0,in,brd,s);
+        return false;
     }
     bool exist(vector<vector<char>>& board, string word) {
-        rec(0,0,0,board,word);
+        int n = board.size();
+        int m = board[0].size();
+        int s = word.length();
+        if(s > m*n) return false;
+        bool ans = false;
+        vector<vector<bool>>vis(n,vector<bool>(m,false));
+        for(int i = 0; i < n; i++)
+        {
+            for(int j = 0; j < m; j++)
+            {
+                if(board[i][j] == word[0]) ans = recur(board,vis,word,0,i,j,n,m);
+                if(ans) break;
+            }
+            if(ans) break;
+        }
         return ans;
     }
 };
