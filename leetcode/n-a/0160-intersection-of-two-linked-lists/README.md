@@ -77,9 +77,9 @@ Explanation: The two lists do not intersect, so return null.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 78 ms (beats 11.64%)  
-**Memory:** 29.8 MB (beats 5.24%)  
-**Submitted:** 2026-12-18T11:41:11.343Z  
+**Runtime:** 63 ms (beats 23.24%)  
+**Memory:** 23.7 MB (beats 90.57%)  
+**Submitted:** 2026-12-18T11:47:19.440Z  
 
 ```cpp
 /**
@@ -95,16 +95,22 @@ public:
     ListNode *getIntersectionNode(ListNode *ha, ListNode *hb) {
         ListNode* ra = ha;
         ListNode* rb = hb;
-        unordered_map<ListNode*,bool>mp;
-        while(ra != nullptr)
+        bool fa = false,fb = false;
+        while(ra != nullptr && rb != nullptr)
         {
-            mp[ra] = true;
-            ra = ra -> next;
-        }
-        while(rb != nullptr)
-        {
-            if(mp.find(rb) != mp.end()) return rb;
-            rb = rb -> next;
+            if(ra == rb) return ra;
+            if(ra -> next == nullptr && !fa)
+            {
+                fa = true;
+                ra = hb;
+            }
+            else ra = ra -> next;
+            if(rb -> next == nullptr && !fb)
+            {
+                fb = true;
+                rb = ha;
+            }
+            else rb = rb -> next;
         }
         return nullptr;
     }
