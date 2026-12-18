@@ -11,16 +11,22 @@ public:
     ListNode *getIntersectionNode(ListNode *ha, ListNode *hb) {
         ListNode* ra = ha;
         ListNode* rb = hb;
-        unordered_map<ListNode*,bool>mp;
-        while(ra != nullptr)
+        bool fa = false,fb = false;
+        while(ra != nullptr && rb != nullptr)
         {
-            mp[ra] = true;
-            ra = ra -> next;
-        }
-        while(rb != nullptr)
-        {
-            if(mp.find(rb) != mp.end()) return rb;
-            rb = rb -> next;
+            if(ra == rb) return ra;
+            if(ra -> next == nullptr && !fa)
+            {
+                fa = true;
+                ra = hb;
+            }
+            else ra = ra -> next;
+            if(rb -> next == nullptr && !fb)
+            {
+                fb = true;
+                rb = ha;
+            }
+            else rb = rb -> next;
         }
         return nullptr;
     }
