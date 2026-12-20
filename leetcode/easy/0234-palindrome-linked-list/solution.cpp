@@ -28,7 +28,7 @@ public:
             else if(p == (n + 1)/2)
             {
                 if(n % 2 != 0) st.pop();
-                else if(st.top() == fs -> val) st.pop();
+                if(!st.empty() && st.top() == fs -> val) st.pop();
                 else return false;
             }
             else if(p > (n + 1)/2 && st.top() == fs -> val) st.pop();
