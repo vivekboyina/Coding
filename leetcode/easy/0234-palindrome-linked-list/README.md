@@ -38,9 +38,9 @@ Output: false
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.4 MB  
-**Submitted:** 2026-12-20T10:11:22.252Z  
+**Runtime:** 4 ms (beats 49.74%)  
+**Memory:** 124.7 MB (beats 31.20%)  
+**Submitted:** 2026-12-20T10:12:06.963Z  
 
 ```cpp
 /**
@@ -73,7 +73,7 @@ public:
             else if(p == (n + 1)/2)
             {
                 if(n % 2 != 0) st.pop();
-                else if(st.top() == fs -> val) st.pop();
+                if(!st.empty() && st.top() == fs -> val) st.pop();
                 else return false;
             }
             else if(p > (n + 1)/2 && st.top() == fs -> val) st.pop();
